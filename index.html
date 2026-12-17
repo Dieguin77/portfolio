@@ -1,0 +1,178 @@
+<!DOCTYPE html> <!--Indica que é html 5-->
+<html lang="pt-br"> <!--Idioma do site-->
+<head> <!--Área de cabeça (Configurações do site)-->
+    <meta charset="UTF-8"> <!--Padrão que suporta acentuação-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--Ocupará 100% a tela do site, inclusive no celular-->
+    <title>Diego Batista Gomes | Desenvolvedor Full Stack</title>
+    <meta name="description" content="Portfólio de Diego Batista Gomes, desenvolvedor full stack. Projetos com React, TypeScript, Node.js e banco de dados, publicados online."> <!--Texto que o Google mostra embaixo do título-->
+    <meta name="theme-color" content="#0b0c0e"> <!--Cor da barra do navegador no celular-->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141519'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='%235c95f0'%3ED%3C/text%3E%3C/svg%3E"> <!--Ícone da aba, desenhado dentro do próprio código-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Sora:wght@600;700&display=swap"> <!--Fontes do Google: Sora nos títulos e Manrope nos textos-->
+    <link rel="stylesheet" href="style.css"> <!--Liga este HTML ao arquivo de estilos (as cores e o layout ficam lá)-->
+</head>
+<body> <!--Área de corpo (Conteúdo)-->
+
+    <header class="topo"> <!--Cabeçalho: nome e menu-->
+        <a class="marca" href="#inicio">Diego Batista</a>
+        <nav class="menu" aria-label="Menu principal"> <!--Os links levam para as seções pelo id delas-->
+            <a href="#sobre">Sobre</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main> <!--Conteúdo principal da página-->
+
+        <section class="inicio" id="inicio"> <!--Primeira tela: apresentação-->
+            <div class="inicio-texto">
+                <p class="funcao">Desenvolvedor Full Stack</p>
+                <h1>Diego Batista Gomes</h1> <!--Título principal, só existe um por página-->
+                <p class="resumo">Crio sites e sistemas web do front end ao banco de dados. Estudo Tecnologia em Sistemas para Internet no IFES e já publiquei projetos para clientes reais.</p>
+                <div class="botoes">
+                    <a class="botao botao-principal" href="#projetos">Ver projetos</a>
+                    <a class="botao botao-secundario" href="#contato">Falar comigo</a>
+                </div>
+                <p class="cidade">Governador Valadares, MG</p>
+            </div>
+            <img class="foto" src="imagem/diego-perfil.jpg" width="640" height="763" alt="Diego Batista Gomes sorrindo, de blazer preto"> <!--O alt descreve a foto para quem usa leitor de tela-->
+        </section>
+
+        <section class="secao" id="sobre">
+            <h2>Sobre mim</h2>
+            <div class="sobre">
+                <div class="sobre-texto">
+                    <p>Sou desenvolvedor full stack em formação. Uso React e TypeScript no front end e Node.js, Express e Prisma no back end, sempre com banco de dados de verdade, login e publicação online.</p>
+                    <p>Além dos projetos próprios, faço sites para pequenos negócios: cuido do layout, do código, da publicação no domínio e da manutenção. Estou aberto a vagas de desenvolvedor e a novos projetos.</p>
+                </div>
+                <dl class="fatos"> <!--Lista de descrição: termo (dt) e valor (dd)-->
+                    <div><dt>Foco</dt><dd>Desenvolvimento Full Stack</dd></div>
+                    <div><dt>Formação</dt><dd>Tecnologia em Sistemas para Internet, IFES</dd></div>
+                    <div><dt>Cidade</dt><dd>Governador Valadares, MG</dd></div>
+                    <div><dt>Aberto a</dt><dd>Vagas e projetos de sites</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="secao" id="projetos">
+            <h2>Projetos</h2>
+            <p class="intro">Alguns trabalhos que estão no ar e têm o código aberto no GitHub.</p>
+
+            <div class="cartoes"> <!--Cada projeto é um article (um bloco independente)-->
+
+                <article class="cartao">
+                    <h3>Everlabs Full Stack</h3>
+                    <p>Gerenciador de tarefas em quadro Kanban, com login e arrastar e soltar. Front end em React, Redux Toolkit e TypeScript, API em Node.js e Express com Prisma, JWT e PostgreSQL no Supabase.</p>
+                    <ul class="etiquetas">
+                        <li>React</li><li>Redux Toolkit</li><li>TypeScript</li><li>Node.js</li><li>Prisma</li><li>PostgreSQL</li><li>Docker</li>
+                    </ul>
+                    <div class="links">
+                        <a href="https://everlabs-fullstack.vercel.app" target="_blank" rel="noopener">Ver online</a>
+                        <a href="https://github.com/Dieguin77/everlabs-fullstack" target="_blank" rel="noopener">Código no GitHub</a>
+                    </div>
+                </article>
+
+                <article class="cartao">
+                    <h3>UMADGOV 2026</h3>
+                    <p>Site com pedidos online, pagamento por PIX com QR Code e por cartão, painel administrativo e banco de dados no Supabase com regras de acesso por linha (RLS).</p>
+                    <ul class="etiquetas">
+                        <li>React</li><li>JavaScript</li><li>Supabase</li><li>PIX</li><li>Vercel</li>
+                    </ul>
+                    <div class="links">
+                        <a href="https://umadgov.com.br" target="_blank" rel="noopener">Ver online</a>
+                        <a href="https://github.com/Dieguin77/umadgov-2026" target="_blank" rel="noopener">Código no GitHub</a>
+                    </div>
+                </article>
+
+                <article class="cartao">
+                    <h3>Sistema Lista de Tarefas</h3>
+                    <p>Aplicação de lista de tarefas em Node.js com banco SQLite, empacotada com Docker e publicada no Fly.io. O README explica a arquitetura e como rodar o projeto.</p>
+                    <ul class="etiquetas">
+                        <li>Node.js</li><li>SQLite</li><li>Docker</li><li>Fly.io</li>
+                    </ul>
+                    <div class="links">
+                        <a href="https://github.com/Dieguin77/sistema-lista-tarefas" target="_blank" rel="noopener">Código no GitHub</a>
+                    </div>
+                </article>
+
+                <article class="cartao">
+                    <h3>Meu site profissional</h3>
+                    <p>Site de apresentação dos meus serviços, com formulário que abre o WhatsApp, banner de LGPD, medição de conversões no Google Analytics 4 e dados estruturados para o Google.</p>
+                    <ul class="etiquetas">
+                        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO</li><li>GitHub Pages</li>
+                    </ul>
+                    <div class="links">
+                        <a href="https://dieguin77.github.io/site-diego-dev/" target="_blank" rel="noopener">Ver online</a>
+                        <a href="https://github.com/Dieguin77/site-diego-dev" target="_blank" rel="noopener">Código no GitHub</a>
+                    </div>
+                </article>
+
+                <article class="cartao cartao-largo"> <!--Este cartão ocupa a linha inteira no computador-->
+                    <h3>Sites para clientes</h3>
+                    <p>Sites profissionais para pequenos negócios, do layout até a publicação no domínio do cliente. Exemplo no ar: motrinpipes.com.</p>
+                    <div class="links">
+                        <a href="https://motrinpipes.com" target="_blank" rel="noopener">Ver motrinpipes.com</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="secao" id="habilidades">
+            <h2>Habilidades</h2>
+            <p class="intro">Tecnologias que já usei em projetos publicados.</p>
+
+            <div class="grupos">
+                <div class="grupo">
+                    <h3>Front end</h3>
+                    <ul class="etiquetas">
+                        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Redux Toolkit</li><li>Tailwind</li>
+                    </ul>
+                </div>
+                <div class="grupo">
+                    <h3>Back end</h3>
+                    <ul class="etiquetas">
+                        <li>Node.js</li><li>Express</li><li>Prisma</li><li>JWT</li><li>APIs REST</li><li>PHP</li>
+                    </ul>
+                </div>
+                <div class="grupo">
+                    <h3>Dados e publicação</h3>
+                    <ul class="etiquetas">
+                        <li>PostgreSQL</li><li>Supabase</li><li>SQLite</li><li>Docker</li><li>Vercel</li><li>Render</li><li>AWS</li>
+                    </ul>
+                </div>
+                <div class="grupo">
+                    <h3>Ferramentas</h3>
+                    <ul class="etiquetas">
+                        <li>Git e GitHub</li><li>Vitest</li><li>ESLint</li><li>VS Code</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="subtitulo">Formação</h3>
+            <ul class="formacao">
+                <li><strong>Tecnologia em Sistemas para Internet</strong>, IFES (cursando)</li>
+                <li><strong>AWS re/Start</strong>, programa de formação em nuvem da Amazon Web Services</li>
+            </ul>
+        </section>
+
+        <section class="secao contato" id="contato">
+            <h2>Contato</h2>
+            <p class="intro">Quer conversar sobre uma vaga ou um projeto? Fale comigo por uma destas redes.</p>
+            <div class="botoes">
+                <a class="botao botao-principal" href="https://www.linkedin.com/in/diegobatistt" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="botao botao-secundario" href="https://github.com/Dieguin77" target="_blank" rel="noopener">GitHub</a>
+                <a class="botao botao-secundario" href="https://www.instagram.com/dev.devdiego/" target="_blank" rel="noopener">Instagram</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape"> <!--Rodapé-->
+        <p>&copy; 2026 Diego Batista Gomes. Feito à mão com HTML e CSS.</p>
+    </footer>
+
+</body>
+</html>

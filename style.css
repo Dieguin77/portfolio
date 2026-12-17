@@ -1,0 +1,380 @@
+/* ===== Cores e medidas do site (variáveis) =====
+   Mudando um valor aqui, ele muda no site inteiro. */
+:root {
+    --fundo: #0b0c0e;
+    --fundo-topo: #101114;
+    --cartao: #141519;
+    --borda: #262830;
+    --texto: #ecedef;
+    --texto-suave: #a3a9b2;
+    --azul: #5c95f0;
+    --vermelho: #e3202b;
+    --raio: 6px;
+    --largura: 1080px;
+}
+
+/* ===== Reinício: tira as margens que o navegador coloca sozinho ===== */
+* {
+    box-sizing: border-box; /* width passa a contar a borda e o espaçamento */
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* a rolagem pelo menu desliza em vez de pular */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; } /* respeita quem pediu menos animação no sistema */
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: "Sora", "Manrope", system-ui, sans-serif;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Foco visível para quem navega pelo teclado (tecla Tab) */
+a:focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* ===== Topo ===== */
+.topo {
+    position: sticky; /* fica preso no alto quando a página rola */
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px calc(max(0px, (100% - var(--largura)) / 2) + 24px); /* alinha com o conteúdo das seções */
+    background: var(--fundo-topo);
+}
+
+.marca {
+    font-family: "Sora", sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.menu {
+    display: flex;
+    gap: 28px;
+    font-size: 0.95rem;
+    color: var(--texto-suave);
+}
+
+.menu a:hover {
+    color: var(--texto);
+}
+
+/* ===== Estrutura geral das seções ===== */
+.secao,
+.inicio {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 96px 24px 0;
+    scroll-margin-top: 40px; /* o título não fica escondido atrás do topo */
+}
+
+.secao h2 {
+    font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+    margin-bottom: 16px;
+}
+
+.intro {
+    color: var(--texto-suave);
+    margin-bottom: 36px;
+    max-width: 60ch;
+}
+
+/* ===== Apresentação (primeira tela) ===== */
+.inicio {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr; /* texto um pouco maior que a foto */
+    gap: 64px;
+    align-items: center;
+    padding-top: 72px;
+}
+
+.funcao {
+    color: var(--azul);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.inicio h1 {
+    font-size: clamp(2.3rem, 6vw, 4rem);
+    margin-bottom: 24px;
+}
+
+.resumo {
+    font-size: 1.15rem;
+    color: var(--texto-suave);
+    max-width: 52ch;
+    margin-bottom: 32px;
+}
+
+.cidade {
+    margin-top: 24px;
+    font-size: 0.95rem;
+    color: var(--texto-suave);
+}
+
+.foto {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover; /* corta a foto para caber sem esticar */
+    border-radius: var(--raio);
+}
+
+/* ===== Botões ===== */
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.botao {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: var(--raio);
+    font-weight: 700;
+    font-size: 0.98rem;
+    border: 1px solid transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.botao-principal {
+    background: var(--vermelho);
+    color: #fff;
+}
+
+.botao-principal:hover {
+    background: #c91c26;
+}
+
+.botao-secundario {
+    border-color: var(--borda);
+    color: var(--texto);
+}
+
+.botao-secundario:hover {
+    border-color: var(--azul);
+}
+
+/* ===== Sobre mim ===== */
+.sobre {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 56px;
+    align-items: start;
+}
+
+.sobre-texto p {
+    color: var(--texto-suave);
+    max-width: 62ch;
+}
+
+.sobre-texto p + p {
+    margin-top: 16px; /* espaço só entre parágrafos vizinhos */
+}
+
+.fatos {
+    display: grid;
+    gap: 20px;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 24px;
+}
+
+.fatos dt {
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+}
+
+.fatos dd {
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+/* ===== Projetos ===== */
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.cartao {
+    display: flex;
+    flex-direction: column;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 28px;
+    transition: border-color 0.2s;
+}
+
+.cartao:hover {
+    border-color: var(--azul);
+}
+
+.cartao-largo {
+    grid-column: 1 / -1; /* ocupa as duas colunas */
+}
+
+.cartao h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.cartao p {
+    color: var(--texto-suave);
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.cartao .etiquetas {
+    margin-bottom: 24px;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: auto; /* empurra os links para o fim do cartão */
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.links a {
+    color: var(--azul);
+}
+
+.links a:hover {
+    color: var(--texto);
+}
+
+/* ===== Etiquetas (nomes de tecnologias) ===== */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiquetas li {
+    padding: 4px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--texto);
+    background: var(--fundo);
+}
+
+/* ===== Habilidades ===== */
+.grupos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 40px;
+}
+
+.grupo h3 {
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+}
+
+.subtitulo {
+    font-size: 1.25rem;
+    margin: 56px 0 16px;
+}
+
+.formacao li {
+    color: var(--texto-suave);
+}
+
+.formacao li + li {
+    margin-top: 8px;
+}
+
+.formacao strong {
+    color: var(--texto);
+}
+
+/* ===== Contato e rodapé ===== */
+.contato {
+    padding-bottom: 96px;
+}
+
+.rodape {
+    background: var(--fundo-topo);
+    padding: 28px 24px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+}
+
+/* ===== Celular e tablet (telas até 820px) ===== */
+@media (max-width: 820px) {
+    .inicio,
+    .sobre {
+        grid-template-columns: 1fr; /* uma coluna só */
+        gap: 40px;
+    }
+
+    .foto {
+        order: -1; /* no celular a foto vem antes do texto */
+        max-width: 360px;
+        aspect-ratio: 1 / 1;
+        object-position: top;
+    }
+
+    .secao { padding-top: 72px; }
+    .inicio { padding-top: 40px; }
+}
+
+@media (max-width: 640px) {
+    .topo {
+        position: static; /* no celular o topo não gruda, para sobrar espaço */
+        flex-direction: column;
+        align-items: flex-start; /* alinha à esquerda, igual ao resto do conteúdo */
+        gap: 10px;
+    }
+
+    .menu { gap: 20px; }
+
+    .cartoes,
+    .grupos {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao { padding: 22px; }
+}
