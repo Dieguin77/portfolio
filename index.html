@@ -7,9 +7,8 @@
     <meta name="description" content="Portfólio de Diego Batista Gomes, desenvolvedor full stack. Projetos com React, TypeScript, Node.js e banco de dados, publicados online."> <!--Texto que o Google mostra embaixo do título-->
     <meta name="theme-color" content="#0b0c0e"> <!--Cor da barra do navegador no celular-->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141519'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='%235c95f0'%3ED%3C/text%3E%3C/svg%3E"> <!--Ícone da aba, desenhado dentro do próprio código-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Sora:wght@600;700&display=swap"> <!--Fontes do Google: Sora nos títulos e Manrope nos textos-->
+    <link rel="preload" href="fontes/sora-latin.woff2" as="font" type="font/woff2" crossorigin> <!--Pede as fontes logo no começo: Sora nos títulos e Manrope nos textos. Elas ficam na pasta fontes, então o navegador do visitante não consulta o Google-->
+    <link rel="preload" href="fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css"> <!--Liga este HTML ao arquivo de estilos (as cores e o layout ficam lá)-->
 </head>
 <body> <!--Área de corpo (Conteúdo)-->
@@ -63,6 +62,7 @@
             <div class="cartoes"> <!--Cada projeto é um article (um bloco independente)-->
 
                 <article class="cartao">
+                    <img class="cartao-imagem" src="imagem/projetos/everlabs.jpg" width="1280" height="800" loading="lazy" alt="Tela de login do Everlabs, um gerenciador de tarefas em Kanban com tema escuro e botão amarelo"> <!--Print real do projeto no ar. loading="lazy" só baixa a imagem quando ela está perto de aparecer na tela-->
                     <h3>Everlabs Full Stack</h3>
                     <p>Gerenciador de tarefas em quadro Kanban, com login e arrastar e soltar. Front end em React, Redux Toolkit e TypeScript, API em Node.js e Express com Prisma, JWT e PostgreSQL no Supabase.</p>
                     <ul class="etiquetas">
@@ -75,10 +75,11 @@
                 </article>
 
                 <article class="cartao">
-                    <h3>UMADGOV 2026</h3>
-                    <p>Site com pedidos online, pagamento por PIX com QR Code e por cartão, painel administrativo e banco de dados no Supabase com regras de acesso por linha (RLS).</p>
+                    <img class="cartao-imagem" src="imagem/projetos/umadgov.jpg" width="1280" height="800" loading="lazy" alt="Página de abertura do site UMADGOV 2027, com o número 2027 grande em laranja e botões para a galeria de 2026">
+                    <h3>UMADGOV</h3>
+                    <p>Site do evento UMADGOV, em Governador Valadares. Em 2026 foi o sistema de encomenda da camisa oficial, com PIX, cartão e painel administrativo. Hoje é uma vitrine estática com a abertura de 2027 e a galeria de fotos e vídeos de 2026.</p>
                     <ul class="etiquetas">
-                        <li>React</li><li>JavaScript</li><li>Supabase</li><li>PIX</li><li>Vercel</li>
+                        <li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Vercel</li>
                     </ul>
                     <div class="links">
                         <a href="https://umadgov.com.br" target="_blank" rel="noopener">Ver online</a>
@@ -87,17 +88,20 @@
                 </article>
 
                 <article class="cartao">
+                    <img class="cartao-imagem" src="imagem/projetos/lista.jpg" width="1280" height="800" loading="lazy" alt="Tela do Sistema Lista de Tarefas com uma tabela de tarefas, custos, datas limite e botões de editar e excluir">
                     <h3>Sistema Lista de Tarefas</h3>
                     <p>Aplicação de lista de tarefas em Node.js com banco SQLite, empacotada com Docker e publicada no Fly.io. O README explica a arquitetura e como rodar o projeto.</p>
                     <ul class="etiquetas">
                         <li>Node.js</li><li>SQLite</li><li>Docker</li><li>Fly.io</li>
                     </ul>
                     <div class="links">
+                        <a href="https://sistema-tarefas-app.fly.dev/" target="_blank" rel="noopener">Ver online</a>
                         <a href="https://github.com/Dieguin77/sistema-lista-tarefas" target="_blank" rel="noopener">Código no GitHub</a>
                     </div>
                 </article>
 
                 <article class="cartao">
+                    <img class="cartao-imagem" src="imagem/projetos/meusite.jpg" width="1280" height="784" loading="lazy" alt="Página inicial do meu site profissional, com tema escuro, título grande e botões vermelhos">
                     <h3>Meu site profissional</h3>
                     <p>Site de apresentação dos meus serviços, com formulário que abre o WhatsApp, banner de LGPD, medição de conversões no Google Analytics 4 e dados estruturados para o Google.</p>
                     <ul class="etiquetas">
@@ -122,7 +126,7 @@
 
         <section class="secao" id="habilidades">
             <h2>Habilidades</h2>
-            <p class="intro">Tecnologias que já usei em projetos publicados.</p>
+            <p class="intro">Tecnologias que já usei em projetos e estudos.</p>
 
             <div class="grupos">
                 <div class="grupo">
